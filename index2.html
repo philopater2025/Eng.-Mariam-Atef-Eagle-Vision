@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eng.Mariam Atef | Eagle Vision</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        img,
+        video {
+            pointer-events: none;
+            user-select: none;
+        }
+
+        ::selection {
+            background-color: red;
+            color: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #015ac0;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            font-family: "Poppins", sans-serif;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            height: 100px;
+            background-color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            border-bottom: solid black 2px;
+            padding: 0 20px;
+            /* Added padding for smaller screens */
+        }
+
+        nav img {
+            width: 90px;
+        }
+
+        .links {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 67%;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: #FF5500;
+            font-size: 18px;
+            background-image: linear-gradient(to right, black);
+            background-repeat: no-repeat;
+            background-size: 0% 2px;
+            background-position: left bottom;
+            transition: background-size 0.6s ease;
+            font-weight: 700;
+        }
+
+        a:hover {
+            background-size: 100% 2px;
+        }
+
+        .login-btn {
+            background: linear-gradient(to left, #2563eb, #3f87f9);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+        .login-btn>a {
+            font-size: 16px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, #2349c3, #2563eb);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px 0px #2563eb;
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        #Home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: auto;
+            /* Changed height to auto */
+            min-height: 100vh;
+            /* Added min-height */
+            flex-direction: column;
+            padding: 50px 20px;
+            /* Added padding */
+            text-align: center;
+            /* Center content */
+        }
+
+        .img>img {
+            width: 300px;
+            transition: 0.5s;
+            opacity: 0;
+            scale: 0;
+            animation: iii 1.7s ease-out forwards;
+        }
+
+        @keyframes iii {
+            to {
+                opacity: 1;
+                scale: 1.0;
+            }
+        }
+
+        .about {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            /* Changed height to auto */
+            border-radius: 20px;
+            padding: 12px;
+            opacity: 0;
+            transform: translatey(-300px);
+            animation: ttt 1.7s ease-out forwards;
+            color: #ffffff;
+            margin-top: 30px;
+            margin-right: 20px;
+        }
+
+        @keyframes ttt {
+            to {
+                opacity: 1;
+                transform: translatey(0);
+            }
+        }
+
+        .about>h1 {
+            font-size: 50px;
+        }
+
+        .about>p {
+            font-size: 30px;
+        }
+
+        .about-container {
+            display: flex;
+            justify-content: space-evenly;
+            /* Changed to center */
+            /* Reduced gap */
+            flex-direction: row-reverse;
+            /* flex-wrap: wrap; */
+            /* Added for responsiveness */
+            width: 100%;
+            gap: 70px;
+            max-width: 1190px;
+        }
+
+        .ys {
+            display: flex;
+            justify-content: center;
+            /* Changed to center */
+            align-items: center;
+            gap: 50px;
+            /* Reduced gap */
+            flex-direction: row-reverse;
+            flex-wrap: wrap;
+            /* Added for responsiveness */
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* Added margin to separate the two rows */
+        .about-container {
+            margin-bottom: 100px;
+        }
+
+        .years,
+        .students {
+            width: 100%;
+            max-width: 432px;
+            height: 192px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            border-radius: 20px;
+            transition: 0.5s;
+            box-shadow: 0px 0px 10px 1px white;
+            margin: 15px 0;
+            /* Added margin for stacking on mobile */
+        }
+
+        .years:hover,
+        .students:hover {
+            transform: none;
+            /* Reset hover transformation for smaller screens */
+        }
+
+        /* Reinstated for larger screens */
+        @media (min-width: 1024px) {
+            .years:hover {
+                transform: translateX(15px);
+            }
+
+            .students:hover {
+                transform: translateX(-15px);
+            }
+        }
+
+
+        .years>h1,
+        .students>.h1-h1>h1 {
+            font-size: 55px;
+            color: #003573;
+        }
+
+        .years>h4,
+        .students>h4 {
+            font-size: 18px;
+        }
+
+        .years>h6,
+        .students>h6 {
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .h1-h1 {
+            display: flex;
+            gap: 6px;
+        }
+        #library{
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .books{
+            display: flex;
+            justify-content: center ;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .b{
+            width: 300px;
+            height: 250px;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            border-radius: 20px;
+            box-shadow: 0px 0px 10px 0 black;
+            transition: 0.5s;
+        }
+        .b:hover{
+            scale: 1.02;
+        }
+        .b button{
+            width: 225px;
+            height: 50px;
+            border-radius: 27px;
+            background-color: #dd4a00;
+            border: 2px solid black;
+            transition: 0.5s;
+        }
+        .b button:hover{
+             transform: translateY(-5px);
+        }
+        .b button a{
+            color: #fff;
+            text-decoration: none;
+            font-size: 23px;
+        }
+        .pdf img{
+            width: 140px;
+            object-fit: cover;
+        }
+        .title-eb{
+            color: #fff;
+            font-size: 25px;
+            transition: 0.5s;
+        }
+        .title-eb:hover{
+            letter-spacing: 3px;
+        }
+
+        #Courses {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            height: auto;
+            flex-direction: column;
+            padding: 50px 0;
+            width: 100%;
+        }
+
+        #Courses>.title-c>h1 {
+            font-size: 45px;
+            color: #fff;
+            transition: 0.5s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        #Courses>.title-c>h1:hover {
+            letter-spacing: 3px;
+        }
+
+        #Courses>.cou {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            /* Changed to center */
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 20px;
+            /* Added padding */
+        }
+
+        #Courses>.cou>div {
+            width: 90%;
+            /* Responsive width */
+            max-width: 310px;
+            /* Max width constraint */
+            height: 440px;
+            background-color: #fff;
+            margin: 30px 15px;
+            /* Adjusted margin */
+            border-radius: 30px;
+            transition: 0.5s;
+            overflow: hidden;
+            box-shadow: 0px 0px 10px 1px white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+
+        }
+
+        #Courses>.cou>div:hover {
+            transform: none;
+            /* Reset hover for smaller screens */
+        }
+
+        /* Reinstated for larger screens */
+        @media (min-width: 1024px) {
+            #Courses>.cou>div:hover {
+                transform: translateX(10px);
+            }
+        }
+
+        #Courses>.cou>div img {
+            width: 100%;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        details {
+            width: 100%;
+            max-width: 1200px;
+            margin: 30px auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        summary {
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            background-color: #ffffff2b;
+            border-radius: 25px;
+            padding: 15px 25px;
+            width: 250px;
+            margin: 0 auto;
+            transition: 0.4s;
+            border: #fff 2px solid;
+            user-select: none;
+            /* Prevent selection on summary */
+        }
+
+        details .d-div {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            gap: 30px;
+            /* Reduced gap */
+        }
+
+        details .d-div>div {
+            width: 90%;
+            /* Responsive width */
+            max-width: 310px;
+            /* Max width constraint */
+            height: 440px;
+            background-color: #fff;
+            border-radius: 30px;
+            transition: 0.5s;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0px 0px 10px 1px white;
+            gap: 20px;
+        }
+
+        .f details .d-div>div:hover {
+            transform: none;
+            /* Reset hover for smaller screens */
+        }
+
+        /* Reinstated for larger screens */
+        @media (min-width: 1024px) {
+            details .d-div>div:hover {
+                transform: translateX(10px);
+            }
+        }
+
+        details .d-div img {
+            width: 100%;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .contact-c>.contact {
+            width: 160px;
+            height: 50px;
+            background-color: #FF5500;
+            border-radius: 20px;
+            padding: 5px;
+            transition: 0.5s;
+        }
+
+        .contact-c>.contact:hover {
+            background-color: #dd4a00;
+            box-shadow: 0 0 10px 0 rgb(0, 0, 0);
+        }
+
+        .contact-c>.contact>a {
+            text-decoration: none;
+            color: #fff;
+            line-height: 40px;
+            font-size: 19px;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+
+
+        #Top-Scores,
+        #Gallery {
+            width: 100%;
+            padding: 100px 0;
+            overflow: hidden;
+        }
+
+        #Top-Scores h1 {
+            color: white;
+            text-align: center;
+            font-size: 45px;
+            margin-bottom: 60px;
+            transition: 0.5s;
+        }
+
+        #Top-Scores h1:hover {
+            letter-spacing: 5px;
+        }
+
+        .top-scores-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .marquee {
+            display: flex;
+            width: max-content;
+            animation: scroll 20s linear infinite;
+            height: auto;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .card {
+            background-color: #ffffff;
+            color: #003573;
+            width: 300px;
+            height: 400px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            margin: 0 20px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            transition: 0.4s;
+            font-weight: bold;
+        }
+
+        .card>img {
+            object-fit: fill;
+
+        }
+
+        .card:hover {
+            scale: 1.06;
+        }
+
+        .top-scores-wrapper:hover .marquee {
+            animation-play-state: paused;
+        }
+
+        #Gallery h1 {
+            color: white;
+            text-align: center;
+            font-size: 45px;
+            margin-bottom: 60px;
+            transition: 0.5s;
+        }
+
+        #Gallery h1:hover {
+            letter-spacing: 5px;
+        }
+
+        /* Reduced speed for smaller screens */
+        @media (max-width: 768px) {
+            .marquee {
+                animation: scroll 30s linear infinite;
+                /* Slower speed */
+            }
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .card {
+            background-color: #ffffff;
+            color: #003573;
+            width: 340px;
+            /* Adjusted width */
+            min-width: 280px;
+            /* Minimum card width */
+            height: 420px;
+            overflow: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 20px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            transition: 0.4s;
+            font-weight: bold;
+            flex-shrink: 0;
+            /* Important for marquee */
+        }
+
+        #f h1 {
+            font-size: 33px;
+        }
+
+        .card:hover {
+            scale: none;
+            /* Reset hover scale for smaller screens */
+        }
+
+        /* Reinstated for larger screens */
+        @media (min-width: 1024px) {
+            .card:hover {
+                scale: 1.06;
+            }
+        }
+
+        .top-scores-wrapper:hover .marquee {
+            animation-play-state: paused;
+        }
+
+        /* ====== Contact Section ====== */
+        #contact_me {
+            min-height: 100vh;
+            width: 100%;
+            background: linear-gradient(180deg, #015ac0 0%, #003573 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            padding: 80px 20px;
+            color: white;
+            text-align: center;
+        }
+
+        /* ====== Title ====== */
+        .contact-title {
+            font-size: 50px;
+            color: #ffffff;
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            position: relative;
+            transition: 0.5s;
+        }
+
+        /* ====== Social Icons ====== */
+        .social {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .social a {
+            width: 60px;
+            /* Adjusted size */
+            height: 60px;
+            /* Adjusted size */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            /* Adjusted size */
+            color: white;
+            background: rgba(255, 255, 255, 0.15);
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 15px transparent;
+        }
+
+        .social a:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+        }
+
+        .fb:hover {
+            background: linear-gradient(45deg, #1877f2, #3b5998);
+        }
+
+        .tw:hover {
+            background: linear-gradient(45deg, #1da1f2, #0d8ddb);
+        }
+
+        .ig:hover {
+            background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+
+        }
+
+        .ln:hover {
+            background: linear-gradient(45deg, #000, #000);
+        }
+
+        /* ====== Contact Info ====== */
+        .contact-info {
+            text-align: center;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #e6e6e6;
+        }
+
+        .contact-info p {
+            margin: 8px 0;
+        }
+
+        .contact-info i {
+            color: #ff5500;
+            margin-right: 10px;
+        }
+
+        .contact-info a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .contact-info a:hover {
+            color: #ff5500;
+        }
+
+        .card>img {
+            width: 100%;
+            height: 300px;
+            object-fit: fill;
+        }
+
+        .contact-title:hover {
+            letter-spacing: 5px;
+        }
+
+        /* BURGER MENU STYLES */
+        .burger-menu {
+            display: none;
+            /* Hidden by default on desktop */
+            font-size: 30px;
+            color: #000;
+            cursor: pointer;
+        }
+
+        /* ------------------------------------------- */
+        /* --- MEDIA QUERIES FOR RESPONSIVENESS --- */
+        /* ------------------------------------------- */
+
+        /* Tablet View (Max 1024px) */
+        @media (max-width: 1024px) {
+            .links {
+                width: 70%;
+            }
+
+            .links a {
+                font-size: 17px;
+            }
+
+            .about-container {
+                flex-direction: column;
+                /* Stack vertically */
+                gap: 30px;
+            }
+
+            .img>img {
+                width: 250px;
+            }
+
+            .about>h1 {
+                font-size: 40px;
+            }
+
+            .about>p {
+                font-size: 24px;
+            }
+
+            .years,
+            .students {
+                max-width: 350px;
+            }
+
+        }
+
+        /* Mobile View (Max 768px) */
+        @media (max-width: 1062px) {
+            .card>img {
+                object-fit: fill;
+
+            }
+
+            /* Show Burger Menu, Hide Links/Login */
+            .links {
+                display: none;
+                /* Hide on mobile by default */
+                flex-direction: column;
+                position: absolute;
+                top: 100px;
+                /* Below the nav bar */
+                left: 0;
+                width: 100%;
+                background-color: #ffffff;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s ease-out;
+                z-index: 999;
+                height: auto;
+                padding: 20px 0;
+                border-top: 1px solid #ccc;
+            }
+
+            .links.active {
+                display: flex;
+                /* Show when active */
+                transform: translateY(0);
+            }
+
+            .links a {
+                padding: 15px 0;
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid #eee;
+                font-size: 20px;
+            }
+
+            .links a:last-child {
+                border-bottom: none;
+            }
+
+            .login {
+                display: none;
+                /* Hide button in the main nav */
+            }
+
+            /* Show Burger Menu Icon */
+            .burger-menu {
+                display: block;
+            }
+
+            nav {
+                justify-content: space-between;
+                /* Adjust alignment for burger */
+                gap: 0;
+            }
+
+            .about-container {
+                margin-bottom: 50px;
+            }
+
+            .years,
+            .students {
+                width: 100%;
+                max-width: 90%;
+            }
+
+            /* Adjust course card sizing */
+            #Courses>.cou>div {
+                margin: 20px 0;
+            }
+
+            .contact-title {
+                font-size: 40px;
+            }
+        }
+
+        /* Extra Small Mobile (Max 480px) */
+        @media (max-width: 480px) {
+            .logo img {
+                width: 70px;
+            }
+
+            nav {
+                height: 80px;
+            }
+
+            .about>h1 {
+                font-size: 32px;
+            }
+
+            .about>p {
+                font-size: 20px;
+            }
+
+            .years>h1,
+            .students>.h1-h1>h1 {
+                font-size: 45px;
+            }
+
+            #Courses {
+                font-size: 20px;
+            }
+
+            #Top-Scores h1,
+            #Gallery h1 {
+                font-size: 35px;
+            }
+
+            .social a {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+
+            .contact-info {
+                font-size: 16px;
+            }
+            .card{
+                
+            width: 280px;
+            height: 370px;
+            }
+
+        }
+    </style>
+</head>
+
+<body oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;">
+    <nav>
+        <div class="logo">
+            <img src="logo.png">
+        </div>
+        <div class="burger-menu" id="burger-icon">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="links" id="nav-links">
+            <a href="#Home">Home</a>
+            <a href="#library">EBooks</a>
+            <a href="#Courses">Courses</a>
+            <a href="#Top-Scores">Top scores</a>
+            <a href="">Skills</a>
+            <a href="">Sessions</a>
+            <a href="">Selected Score</a>
+            <a href="#contact_me">Contact</a>
+        </div>
+        <div class="login">
+            <button class="login-btn"><a href="" onclick="logoutUser()">logout</a></button>
+        </div>
+
+    </nav>
+
+    <section id="Home">
+        <div class="about-container">
+            <div class="img">
+
+                <img src="logo.png">
+
+            </div>
+            <div class="about">
+                <h1>Eng.Mariam Atef</h1>
+                <br>
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quasi, earum.</p>
+
+            </div>
+            <div class="img">
+                <img src=" bg.png">
+            </div>
+        </div>
+
+        <br><br><br><br>
+        <div class="ys">
+            <div class="years">
+                <h1 class="counter" data-target="25">0</h1>
+                <h4>Years of Experience</h4>
+                <h6>Teaching excellence since 2000</h6>
+            </div>
+            <div class="students">
+                <div class="h1-h1">
+                    <h1 class="speed-counter" data-goal="40000">0 </h1>
+                    <h1> +</h1>
+                </div>
+                <h4>Students Empowered</h4>
+                <h6>Successful learners across EST & SAT programs</h6>
+            </div>
+        </div>
+    </section>
+     <section id="library">
+        <div class="title-eb">
+            <h1>EBooks</h1>
+            <br>
+        </div>
+        <div class="books">
+          <div class="b"><div class="pdf"><img src="https://m.media-amazon.com/images/I/61imxqgMLPL._AC_UF1000,1000_QL80_.jpg"></div><div class="name"><button><h1><a href="pdf1.pdf" target="_blank">Dr.Chung-63tips</a></h1></button></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+          <div class="b"><div class="pdf"></div><div class="name"><h1></h1></div></div>
+        </div>
+     </section>
+    <section id="Courses">
+        <div class="title-c">
+            <h1>Eagle Vision Courses</h1>
+        </div>
+        <div class="cou">
+            <div>
+                <div class="img-c"><img src="est.png"></div>
+                <div class="h1">
+                    <h1>Est Course</h1>
+                </div>
+                <div class="contact-c">
+                    <div class="contact"><a href="#">Contact Now</a></div>
+                </div>
+            </div>
+            <div>
+                <div class="img-c"><img src="sat.png"></div>
+                <div class="h1">
+                    <h1>Sat Course</h1>
+                </div>
+                <div class="contact-c">
+                    <div class="contact"><a href="https://chat.whatsapp.com/JdHLNiuMmLIFJwsQkBsXcm" target="_blank">Contact Now</a></div>
+                </div>
+            </div>
+            <div>
+                <div class="img-c"><img src="act.png"></div>
+                <div class="h1">
+                    <h1>Act Course</h1>
+                </div>
+                <div class="contact-c">
+                    <div class="contact"><a href="#">Contact Now</a></div>
+                </div>
+            </div>
+        </div>
+
+        <details>
+            <summary>Extra Courses</summary>
+            <div class="d-div">
+                <div>
+                    <div class="img-c"><img src="programing.png"></div>
+                    <div class="h1">
+                        <h1>Programming Course</h1>
+                    </div>
+                    <div class="contact-c">
+                        <div class="contact"><a href="#">Contact Now</a></div>
+                    </div>
+                </div>
+                <div id="f">
+                    <div class="img-c"><img src="en..png"></div>
+                    <div class="h1">
+                        <h1>Fundamentals of Engineering</h1>
+                    </div>
+                    <div class="contact-c">
+                        <div class="contact"><a href="#">Contact Now</a></div>
+                    </div>
+                </div>
+            </div>
+        </details>
+    </section>
+
+
+
+    <section id="Top-Scores">
+        <h1>Top Scores</h1>
+        <div class="top-scores-wrapper">
+            <div class="marquee">
+
+                <div class="card"><img src="kero.jpeg">
+                    <h2>Kerolos Ayoub</h2>
+                    <p>Est 700</p>
+                </div>
+                <div class="card"><img src="marina.jpeg">
+                    <h2>Marina Emad</h2>
+                    <p>EST 740 </p>
+                </div>
+                <div class="card"><img src="Hassan.jpeg">
+                    <h2>Hassan Gallal</h2>
+                    <p>Est 730</p>
+                </div>
+
+                <div class="card"><img src="david.jpg">
+                    <h2>David L.</h2>
+                    <p>EST 1550</p>
+                </div>
+                <div class="card"><img src="clara.jpg">
+                    <h2>Clara P.</h2>
+                    <p>SAT 1480</p>
+                </div>
+                <div class="card"><img src="omar.jpg">
+                    <h2>Omar T.</h2>
+                    <p>ACT 35</p>
+                </div>
+                <div class="card"><img src="youssef.jpg">
+                    <h2>Youssef H.</h2>
+                    <p>EST 1530</p>
+                </div>
+                <div class="card"><img src="dina.jpg">
+                    <h2>Dina S.</h2>
+                    <p>SAT 1500</p>
+                </div>
+
+                <div class="card"><img src="kero.jpeg">
+                    <h2>Kerolos Ayoub</h2>
+                    <p>Est 700</p>
+                </div>
+                <div class="card"><img src="marina.jpeg">
+                    <h2>Marina Emad</h2>
+                    <p>EST 740</p>
+                </div>
+                <div class="card"><img src="Hassan.jpeg">
+                    <h2>Hassan Gallal</h2>
+                    <p>Est 730 </p>
+                </div>
+
+                <div class="card"><img src="david.jpg">
+                    <h2>David L.</h2>
+                    <p>EST 1550</p>
+                </div>
+                <div class="card"><img src="clara.jpg">
+                    <h2>Clara P.</h2>
+                    <p>SAT 1480</p>
+                </div>
+                <div class="card"><img src="omar.jpg">
+                    <h2>Omar T.</h2>
+                    <p>ACT 35</p>
+                </div>
+                <div class="card"><img src="youssef.jpg">
+                    <h2>Youssef H.</h2>
+                    <p>EST 1530</p>
+                </div>
+                <div class="card"><img src="dina.jpg">
+                    <h2>Dina S.</h2>
+                    <p>SAT 1500</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="contact_me">
+        <h1 class="contact-title">Contact Us</h1>
+
+        <div class="social">
+            <a href="#" class="fb"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="tw"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="ig"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="ln"><i class="fab fa-tiktok"></i></a>
+        </div>
+
+        <div class="contact-info">
+            <p><i class="fas fa-phone"></i> <strong>Phone:</strong>
+                <a href="tel:+201223678559">+20 123 456 7890</a>
+            </p>
+            <p><i class="fas fa-envelope"></i> <strong>Email:</strong>
+                <a href="mailto:eng.mariamatef.theeaglevision@gmail.com">eng.mariamatef.theeaglevision@gmail.com</a>
+            </p>
+            <p><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong>Cairo,Assuit: Egypt</p>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/@supabase/supabase-js"></script>
+    <script>
+      
+        // -------------------- Supabase Connection --------------------
+        const SUPABASE_URL = "https://zuqullnwlbiknoqurwhn.supabase.co";
+        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp1cXVsbG53bGJpa25vcXVyd2huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI0NTA3ODEsImV4cCI6MjA3ODAyNjc4MX0.UFasbY1oVB22wcTiZyt0Nch1xHfUTDq1WvIMkqC-YYY";
+
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // -------------------- Logout Function --------------------
+        async function logoutUser() {
+            const user = JSON.parse(localStorage.getItem("loggedUser"));
+
+            if (user) {
+                await supabase
+                    .from("users")
+                    .update({ is_logged_in: false })
+                    .eq("email", user.email);
+            }
+
+            localStorage.removeItem("loggedUser");
+            alert("تم تسجيل الخروج 👋");
+            window.location.href = "login.html";
+        }
+
+        // -------------------- Check Login on Load --------------------
+        window.onload = () => {
+            const loggedUser = localStorage.getItem("loggedUser");
+            if (!loggedUser) {
+                window.location.href = "login.html";
+            }
+        };
+
+        // -------------------- Burger Menu --------------------
+        const burgerIcon = document.getElementById('burger-icon');
+        const navLinks = document.getElementById('nav-links');
+
+        burgerIcon.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+
+            // تغيير الأيقونة بين bars و times
+            const icon = burgerIcon.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // غلق المينيو عند الضغط على أي لينك
+        document.querySelectorAll('#nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = burgerIcon.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // -------------------- Counters Animation --------------------
+        let countersStarted = false;
+
+        function startCounters() {
+            const counters = document.querySelectorAll(".counter, .speed-counter");
+            counters.forEach(counter => {
+                const target = +counter.dataset.target || +counter.dataset.goal;
+                let count = 0;
+                const step = Math.ceil(target / 100);
+
+                function update() {
+                    count += step;
+                    counter.textContent = count > target ? target : count;
+                    if (count < target) requestAnimationFrame(update);
+                }
+                update();
+            });
+        }
+
+        const targetDiv = document.querySelector('.ys');
+        if (targetDiv) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !countersStarted) {
+                        countersStarted = true;
+                        startCounters();
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            observer.observe(targetDiv);
+        }
+
+
+    </script>
+
+
+
+
+</body>
+
+</html>
